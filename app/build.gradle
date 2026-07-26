@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'com.example.clusterapp'
+    namespace 'io.github.alexpotv.clusters'
     compileSdk 34
 
     defaultConfig {
-        applicationId 'com.example.clusterapp'
+        applicationId 'io.github.alexpotv.clusters'
         minSdk 17
         targetSdk 34
         versionCode 1
@@ -30,5 +30,6 @@ android {
 }
 
 dependencies {
+    implementation project(':cluster-api')
     implementation project(':cluster-plugin-api')
 }

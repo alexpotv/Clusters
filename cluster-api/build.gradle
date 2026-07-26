@@ -1,0 +1,23 @@
+plugins {
+    id 'com.android.library'
+}
+
+android {
+    namespace 'io.github.alexpotv.clusterapi'
+    compileSdk 34
+
+    defaultConfig {
+        minSdk 17
+    }
+
+    // AIDL is off by default in newer AGP versions and must be opted into
+    // explicitly for the generated Stub/Proxy classes to be built.
+    buildFeatures {
+        aidl true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}

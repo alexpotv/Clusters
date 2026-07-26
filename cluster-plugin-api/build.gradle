@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace 'com.example.clusterapi'
+    namespace 'io.github.alexpotv.clusterapi.legacy'
     compileSdk 34
 
     defaultConfig {
