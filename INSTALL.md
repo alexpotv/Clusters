@@ -62,7 +62,7 @@ adb devices
 adb install clusterApp/app/build/outputs/apk/debug/app-debug.apk
 
 # Launch (shows image on main screen + starts cluster overlay)
-adb shell am start -n com.example.clusterapp/.MainActivity
+adb shell am start -n io.github.alexpotv.clusters/.MainActivity
 ```
 
 No permission grant step is needed. On Android 4.2.2 all manifest permissions
@@ -71,7 +71,7 @@ No permission grant step is needed. On Android 4.2.2 all manifest permissions
 ## Step 6 — Stop the app
 
 ```bash
-adb shell am force-stop com.example.clusterapp
+adb shell am force-stop io.github.alexpotv.clusters
 ```
 
 This kills the activity and the service together, removing the overlay from the cluster

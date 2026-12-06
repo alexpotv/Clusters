@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+      Held by third-party apps to bind to IClusterDataService and read real-time
+      vehicle data. protectionLevel="normal" so it's granted automatically at
+      install time, same as this app's other manifest permissions.
+      Value must match ClusterApiContract.PERMISSION_READ_VEHICLE_DATA.
+    -->
+    <permission
+        android:name="io.github.alexpotv.clusterapi.permission.READ_VEHICLE_DATA"
+        android:protectionLevel="normal"
+        android:label="Read real-time vehicle data" />
+
+    <!--
+      Held by third-party apps to register as the active cluster-display renderer via
+      IClusterRenderService#registerRenderer. protectionLevel="normal" so it's granted
+      automatically at install time, same as READ_VEHICLE_DATA above.
+      Value must match ClusterApiContract.PERMISSION_RENDER_CLUSTER_DISPLAY.
+    -->
+    <permission
+        android:name="io.github.alexpotv.clusterapi.permission.RENDER_CLUSTER_DISPLAY"
+        android:protectionLevel="normal"
+        android:label="Draw on the cluster display" />
+
+</manifest>

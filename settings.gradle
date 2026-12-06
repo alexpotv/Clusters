@@ -14,4 +14,5 @@ dependencyResolutionManagement {
 }
 rootProject.name = "ClusterApp"
 include ':app'
+include ':cluster-api'
 include ':cluster-plugin-api'

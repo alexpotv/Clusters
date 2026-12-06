@@ -8,6 +8,19 @@
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
     <uses-permission android:name="android.permission.CAMERA"/>
 
+    <!--
+      Gates CpuComService / VehicleCoordinationService (signatureOrSystem). Granting it
+      requires the app to run privileged: platform-signed, or installed to /system/priv-app
+      on a rooted unit (see reference-docs/can-analysis.md §6.2). With it, the app binds
+      CpuComService directly and receives the raw FCAN/BCAN frame stream (real CAN id + byte[8])
+      that the companion MCU forwards, plus the requestFcan/BcanReceiveData subscription API.
+    -->
+    <uses-permission android:name="com.mitsubishielectric.ada.permission.VEHICLE_RW"/>
+
+    <!-- Held so MainActivity's own startService() call is never blocked by the
+         permission this app itself enforces on ClusterDisplayService below. -->
+    <uses-permission android:name="io.github.alexpotv.clusterapi.permission.READ_VEHICLE_DATA"/>
+
     <application
         android:label="Clusters"
         android:icon="@mipmap/ic_launcher"
@@ -23,9 +36,29 @@
             </intent-filter>
         </activity>
 
+        <!--
+          exported so third-party plugin apps can bind for real-time vehicle data;
+          android:permission gates every bind (including this app's own startService
+          calls, which is why the matching <uses-permission> above exists) to holders
+          of io.github.alexpotv.clusterapi.permission.READ_VEHICLE_DATA.
+        -->
         <service
             android:name=".ClusterDisplayService"
-            android:exported="false"/>
+            android:exported="true"
+            android:permission="io.github.alexpotv.clusterapi.permission.READ_VEHICLE_DATA">
+            <intent-filter>
+                <action android:name="io.github.alexpotv.clusterapi.action.BIND_CLUSTER_DATA_SERVICE"/>
+            </intent-filter>
+            <!--
+              Registering as the active renderer additionally requires
+              io.github.alexpotv.clusterapi.permission.RENDER_CLUSTER_DISPLAY, checked in
+              IClusterRenderService.Stub#registerRenderer — binding alone only needs
+              READ_VEHICLE_DATA, same as the data-service bind above.
+            -->
+            <intent-filter>
+                <action android:name="io.github.alexpotv.clusterapi.action.BIND_CLUSTER_RENDER_SERVICE"/>
+            </intent-filter>
+        </service>
 
     </application>
 
